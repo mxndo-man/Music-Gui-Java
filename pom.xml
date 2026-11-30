@@ -15,9 +15,17 @@
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <javafx.version>21.0.5</javafx.version>
+    <app.main>app.Main</app.main>
   </properties>
 
  <dependencies>
+    <!-- Buttons, Labels, ListView, etc. -->
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
+
     <dependency>
       <groupId>org.openjfx</groupId>
       <artifactId>javafx-media</artifactId>
@@ -48,7 +56,7 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>0.0.8</version>
         <configuration>
-          <mainClass>app.Main</mainClass>
+          <mainClass>${app.main}</mainClass>
         </configuration>
       </plugin>
     </plugins>
