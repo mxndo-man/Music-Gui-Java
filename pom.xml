@@ -32,13 +32,6 @@
       <version>${javafx.version}</version>
     </dependency>
 
-    <!-- Spotify API -->
-    <dependency>
-      <groupId>io.github.cdimascio</groupId>
-      <artifactId>dotenv-java</artifactId>
-      <version>3.2.0</version>
-    </dependency>
-
     <!-- Read MP3 artist metadata -->
     <dependency>
       <groupId>com.mpatric</groupId>
