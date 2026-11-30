@@ -1,7 +1,7 @@
 package app;
 
-import javafx.application.Platform;
-import javax.swing.SwingUtilities;
+import javafx.application.Application;
+import javafx.stage.Stage;
 import musicLib.Library;
 import musicLib.localSongs;
 import musicPlayer.Player;
@@ -13,21 +13,19 @@ import musicPlayer.Player;
  * To see how the display is being shown take a look at @see PlayerWindow.
  * It never plays songs itself, the Player decides what plays.
  */
-public class Main {
+public class Main extends Application {
   public static void main(String[] args) {
-    // JavaFX has to be started before any MediaPlayer is made,
-    // otherwise localFile.play() crashes with "Toolkit not initialized".
-    Platform.startup(() -> {
-    });
-    // Keep JavaFX alive even though we never open a JavaFX window.
-    Platform.setImplicitExit(false);
+    // Starts JavaFX, which then calls start() on the JavaFX thread.
+    launch(args);
+  }
 
+  @Override
+  public void start(Stage stage) {
     Library musLib = new Library();
     localSongs local = new localSongs();
     Player player = new Player(musLib);
 
-    // Swing windows should be built on the Swing thread.
     musLib.addSource(local);
-    SwingUtilities.invokeLater(() -> new PlayerWindow(player, local).show());
+    new PlayerWindow(player, local, stage).show();
   }
 }
