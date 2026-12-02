@@ -1,5 +1,7 @@
 package musicLib;
 
+import javafx.scene.image.Image;
+
 /**
  * Base class for any playable song in the music library.
  *
@@ -39,6 +41,9 @@ public abstract class Track {
 
   // Stop the songs, should be used during next and also should clear memory.
   public abstract void stop();
+
+  // Get Cover from user mp3magic, null if the song has none.
+  public abstract Image getCover();
 
   public String getId() {
     return this.songId;
