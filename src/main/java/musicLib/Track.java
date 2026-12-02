@@ -14,8 +14,7 @@ import javafx.scene.image.Image;
  *      implementing @see #play(), @see #pause() and @see #stop().
  *
  *      The class also counts how many @see Track, instances have been
- *      created, using a static counter shared by all subclasses
- *      (see @see #getCounter()).
+ *      created.
  *
  * @see Library
  */
@@ -23,14 +22,12 @@ public abstract class Track {
   private final String songId;
   private final String songName;
   private final String author;
-  private static int counter = 0;
 
   // Construcutor every class should listen to. (Of course ones that use it)
   protected Track(String songId, String songName, String author) {
     this.songId = songId;
     this.songName = songName;
     this.author = author;
-    counter++;
   }
 
   // Abstract: Play the current song, either on double click what is loaded.
@@ -55,10 +52,6 @@ public abstract class Track {
 
   public String getAuthor() {
     return this.author;
-  }
-
-  public static int getCounter() {
-    return counter;
   }
 
   // Inorder to get the name and author of the file.
