@@ -2,8 +2,10 @@ package musicLib;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.image.Image;
 import java.io.File;
-import com.mpatric.mp3agic.Mp3File;
+import util.AlbumHelper;
+
 /**
  * This file should only handle local files, mp3 files.
  *
@@ -15,10 +17,13 @@ public class localFile extends Track {
   private MediaPlayer musicPlayer;
   private final File file;
 
- public localFile(File file) {
-    super(file.getAbsolutePath(), stripExtension(file.getName()), getArtist(file));
+  private Image coverImage;
+  private boolean isCover = false;
+
+  public localFile(File file) {
+    super(file.getAbsolutePath(), stripExtension(file.getName()), AlbumHelper.getArtist(file));
     this.file = file;
-}
+  }
   // "Song.MP3" -> "Song", "my.song.mp3" -> "my.song" (only removes the last
   // extension)
 
@@ -54,34 +59,14 @@ public class localFile extends Track {
     }
   }
 
-private static String getArtist(File file) {
-    try {
-        Mp3File mp3 = new Mp3File(file.getAbsolutePath());
-
-        if (mp3.hasId3v2Tag()) {
-            String artist = mp3.getId3v2Tag().getArtist();
-
-            if (artist != null && !artist.isBlank()) {
-                return artist;
-            }
-        }
-
-        if (mp3.hasId3v1Tag()) {
-            String artist = mp3.getId3v1Tag().getArtist();
-
-            if (artist != null && !artist.isBlank()) {
-                return artist;
-            }
-        }
-
-    } catch (Exception e) {
-        System.err.println("Unable to read artist metadata: "
-                + e.getMessage());
+  @Override
+  public Image getCover() {
+    if (!isCover) {
+      coverImage = AlbumHelper.readCover(file);
+      isCover = true;
     }
 
-    return "Unknown Artist";
-}
+    return coverImage;
 
-
-
+  }
 }
