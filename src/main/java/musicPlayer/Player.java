@@ -65,31 +65,51 @@ public class Player {
   }
 
   // Play the song at position i in the queue.
-  public void playAt(int i) {
+
+public void playAt(int i) {
     if (i < 0 || i >= queue.size()) {
-      return; // ignore bad positions instead of crashing
+      return;
     }
-    current().ifPresent(Track::stop); // only one song plays at a time
+
+    current().ifPresent(Track::stop);
     index = i;
-    queue.get(i).play();
+
+    Track track = queue.get(i);
+
+    track.setOnEnd(() -> {
+      next();
+      onChange.run();
+    });
+
+    track.play();
     isPlaying = true;
-  }
+}
+
 
   // The play/pause button.
-  public void togglePlay() {
+ 
+public void togglePlay() {
     Optional<Track> cur = current();
+
     if (cur.isEmpty()) {
-      return; // nothing loaded
+      return;
     }
-    Track t = cur.get(); // safe, we just checked
+
+    Track t = cur.get();
+
     if (isPlaying) {
       t.pause();
       isPlaying = false;
     } else {
-      t.play(); // resumes where it was paused
+      t.setOnEnd(() -> {
+        next();
+        onChange.run();
+      });
+
+      t.play();
       isPlaying = true;
     }
-  }
+}
 
   // Next song, wraps from the last song back to the first.
   public void next() {
@@ -112,4 +132,11 @@ public class Player {
   public boolean isPlaying() {
     return isPlaying;
   }
+
+private Runnable onChange = () -> {};
+
+public void setOnChange(Runnable onChange) {
+    this.onChange = onChange;
+}
+
 }

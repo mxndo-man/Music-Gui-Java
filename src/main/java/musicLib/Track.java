@@ -61,4 +61,12 @@ public abstract class Track {
   public String toString() {
     return this.songName + " - " + this.author;
   }
+
+protected Runnable onEnd = () -> {};
+
+public void setOnEnd(Runnable onEnd) {
+    this.onEnd = onEnd;
+}
+
+
 }
