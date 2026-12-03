@@ -1,138 +1,223 @@
 package app;
 
-import java.awt.BorderLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.io.File;
-import javax.swing.DefaultListModel;
-import javax.swing.JButton;
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
+import java.util.Optional;
+import javafx.application.Platform;
+import javafx.css.PseudoClass;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import musicLib.Track;
 import musicLib.localSongs;
 import musicPlayer.Player;
 
 /**
- * A file to start the playerWindow.
+ * The player window: a pill shaped MP3 player with a terminal style screen.
  *
- * To view how it works a Java Swing tut should explain what is happening.
+ * Layout, left to right: prev/play/next with the library "L" button under them,
+ * the screen with the song name, the album cover and the exit button.
  *
- * This file should only be stored in /app/ and used in @see Main.
- * If any other changes were to be made just follow apache standard and how main
- * is written.
+ * All the looks live in resources/app/player.css. This file only builds the
+ * nodes, gives them style classes and passes clicks to @see Player.
  */
-
 public class PlayerWindow {
+  private static final String CSS_URL = PlayerWindow.class.getResource("/app/player.css").toExternalForm();
+  // magic number for the size, play around with it. see what happenes.
+  private static final double ART_SIZE = 78;
+
+  // Matches the :playing CSS state when a track is actively playing
+  // check out the css graphics from oracle.
+  // Works as changing us, like hover features.
+  private static final PseudoClass PLAYING = PseudoClass.getPseudoClass("playing");
+
   private final Player player;
   private final localSongs local;
+  private final Stage stage;
 
-  private final DefaultListModel<Track> songRows = new DefaultListModel<>();
-  private final JList<Track> songList = new JList<>(songRows);
-  private final JLabel nowPlaying = new JLabel("No song");
-  private final JButton playButton = new JButton("Play");
-  private final JFrame frame = new JFrame("Chunky Pod");
+  // Things refresh() updates.
+  private final Label prompt = new Label();
+  private final Label title = new Label("No song");
+  private final ImageView cover = new ImageView();
+  private final Label coverPlaceholder = new Label(":D");
+  private Button playBtn;
+  private LibraryWindow library;
 
-  public PlayerWindow(Player player, localSongs local) {
+  public PlayerWindow(Player player, localSongs local, Stage stage) {
     this.player = player;
     this.local = local;
+    this.stage = stage;
   }
 
   public void show() {
-    // In order to pick the music folder.
-    JButton openButton = new JButton("Open Folder");
-    openButton.addActionListener(e -> openFolder());
+    // Playback buttons. Each one gets its own icon Region, the shape comes from
+    // CSS.
+    Button prevBtn = roundButton("prev-btn");
+    playBtn = roundButton("play-btn");
+    Button nextBtn = roundButton("next-btn");
 
-    // Playback controls, like pause,play and next.
-    JButton prevButton = new JButton("Prev");
-    JButton nextButton = new JButton("Next");
-
-    prevButton.addActionListener(e -> {
+    // just swing actions but with javafx now.
+    prevBtn.setOnAction(e -> {
       player.previous();
       refresh();
     });
 
-    playButton.addActionListener(e -> {
+    playBtn.setOnAction(e -> {
       player.togglePlay();
       refresh();
     });
 
-    nextButton.addActionListener(e -> {
+    nextBtn.setOnAction(e -> {
       player.next();
       refresh();
     });
 
-    JPanel controls = new JPanel();
-    controls.add(prevButton);
-    controls.add(playButton);
-    controls.add(nextButton);
+    /**
+     * Below creates the proper buttons using JavaFX.
+     * 
+     * @see FxHelper @see LibraryWindow
+     */
+    HBox controls = new HBox(prevBtn, playBtn, nextBtn);
+    controls.getStyleClass().add("controls");
 
-    JPanel bottom = new JPanel(new BorderLayout());
-    bottom.add(nowPlaying, BorderLayout.NORTH);
-    bottom.add(controls, BorderLayout.SOUTH);
+    // making the Lib button object.
+    library = new LibraryWindow(player, local, stage, CSS_URL, this::refresh);
+    Button libBtn = roundButton("lib-btn");
+    libBtn.setOnAction(e -> library.toggle());
 
-    // Double click a song to play it.
-    songList.addMouseListener(new MouseAdapter() {
-      @Override
-      public void mouseClicked(MouseEvent e) {
-        if (e.getClickCount() == 2) {
-          player.playAt(songList.getSelectedIndex());
-          refresh();
-        }
-      }
-    });
+    // The left "pod": controls on top, L underneath.
+    VBox pod = new VBox(controls, libBtn);
+    pod.getStyleClass().add("pod");
 
-    frame.add(openButton, BorderLayout.NORTH);
-    frame.add(new JScrollPane(songList), BorderLayout.CENTER);
-    frame.add(bottom, BorderLayout.SOUTH);
+    StackPane screen = buildScreen();
+    HBox.setHgrow(screen, Priority.ALWAYS); // takes whatever width is left over
 
-    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // X closes the app, no need to ctrl + c or stop in script.
-    frame.setSize(320, 480);
-    frame.setLocationRelativeTo(null); // center on screen
-    frame.setVisible(true); // Make sure everything is avaiable for the user to see.
-  }
+    StackPane artFrame = buildArtFrame();
 
-  // Simply shows the directory/file explorer so the user can pick out which
-  // folder.
-  private void openFolder() {
-    JFileChooser chooser = new JFileChooser();
-    chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
-    if (chooser.showOpenDialog(frame) != JFileChooser.APPROVE_OPTION) {
-      return; // user pressed cancel
-    }
+    // Exit at the right end of the pill, like the cap on the end of the stick.
+    Button exitBtn = roundButton("exit-btn");
+    exitBtn.setOnAction(e -> quit());
 
-    File folder = chooser.getSelectedFile();
-    int count = local.loadFolder(folder);
-    if (count == 0) {
-      JOptionPane.showMessageDialog(frame, "No MP3 files found in " + folder.getName());
-    }
+    // The pill.
+    HBox body = new HBox(pod, screen, artFrame, exitBtn);
+    body.getStyleClass().add("body");
 
-    player.onSourcesChanged();
+    StackPane root = new StackPane(body);
+    root.getStyleClass().add("root-pane");
 
-    // Rebuild the rows from the player's queue.
-    songRows.clear();
-    for (Track t : player.getQueue()) {
-      songRows.addElement(t);
-    }
+    Scene scene = new Scene(root, 700, 170);
+    scene.setFill(Color.TRANSPARENT); // no white rectangle behind the pill
+    scene.getStylesheets().add(CSS_URL);
+
+    FxHelper.makeDraggable(stage, scene);
+
+    stage.initStyle(StageStyle.TRANSPARENT); // must be before show()
+    stage.setTitle("Chunky Pod"); // still shows in the taskbar
+    stage.setScene(scene);
+    stage.show();
+
     refresh();
   }
 
-  private void refresh() {
-    nowPlaying.setText(player.current().map(Track::toString).orElse("No song"));
-    playButton.setText(player.isPlaying() ? "Pause" : "Play");
+  // The screen: a dark rim (.screen) holding the glass (.glass). The glass stacks
+  // the terminal text and a scanline overlay on top of each other.
+  private StackPane buildScreen() {
+    // Top line, dimmed like a shell prompt. Text is set in refresh().
+    prompt.getStyleClass().add("term-dim");
 
-    // Highlight the current song in the list.
-    int i = player.current().map(t -> player.getQueue().indexOf(t)).orElse(-1);
-    if (i >= 0) {
-      songList.setSelectedIndex(i);
-      songList.ensureIndexIsVisible(i);
-    } else {
-      songList.clearSelection();
-    }
+    // Should be a blinking cursor, issue for later.
+    title.getStyleClass().add("term-text");
+    Label cursor = new Label(" ");
+    cursor.getStyleClass().addAll("term-text", "cursor");
+    HBox titleLine = new HBox(title, cursor);
+    titleLine.getStyleClass().add("term-line");
+
+    VBox terminal = new VBox(prompt, titleLine);
+    terminal.getStyleClass().add("terminal");
+
+    // Horizontal lines over the text, like an old CRT.
+    // checkout dev edwin old crt javafx + css to see how it interacts.
+    Region scanlines = new Region();
+    scanlines.getStyleClass().add("scanlines");
+    scanlines.setMouseTransparent(true);
+
+    StackPane glass = new StackPane(terminal, scanlines);
+    glass.getStyleClass().add("glass");
+
+    StackPane screen = new StackPane(glass);
+    screen.getStyleClass().add("screen");
+
+    return screen;
   }
 
+  // The album cover in a frame that matches the screen. The note shows when there
+  // is no cover.
+  private StackPane buildArtFrame() {
+    coverPlaceholder.getStyleClass().add("art-placeholder");
+
+    cover.getStyleClass().add("art");
+    cover.setFitWidth(ART_SIZE);
+    cover.setFitHeight(ART_SIZE);
+    cover.setSmooth(true);
+    FxHelper.clipRounded(cover);
+
+    StackPane frame = new StackPane(coverPlaceholder, cover);
+    frame.getStyleClass().add("art-frame");
+    return frame;
+  }
+
+  private void refresh() {
+    Optional<Track> current = player.current();
+
+    title.setText(current.map(Track::toString).orElse("No song"));
+    if (current.isEmpty()) {
+      prompt.setText("~/ChunkyMP3 $ open a folder with L");
+    } else {
+      prompt.setText(player.isPlaying() ? "~/ChunkyMP3 $ play" : "~/ChunkyMP3$ pause");
+    }
+
+    // Triangle when paused, bars when playing.
+    playBtn.pseudoClassStateChanged(PLAYING, player.isPlaying());
+
+    library.highlightCurrent();
+
+    // Show the current song's album art, or the note if it has none.
+    showCover(current.map(Track::getCover).orElse(null));
+  }
+
+  private void showCover(Image img) {
+    if (img == null) {
+      cover.setImage(null); // clear the previous song's art
+      coverPlaceholder.setVisible(true);
+      return;
+    }
+    cover.setViewport(FxHelper.squareViewport(img));
+    cover.setImage(img);
+    coverPlaceholder.setVisible(false);
+  }
+
+  // Stop the song before closing, so the MediaPlayer doesn't keep the app alive.
+  private void quit() {
+    player.current().ifPresent(Track::stop);
+    Platform.exit();
+  }
+
+  // class to round every css class.
+  private Button roundButton(String styleClass) {
+    Region icon = new Region();
+    icon.getStyleClass().add("icon");
+
+    Button b = new Button("");
+    b.getStyleClass().addAll("round-btn", styleClass);
+    b.setGraphic(icon);
+    return b;
+  }
 }
