@@ -1,0 +1,356 @@
+/* Our css*/
+
+/* Colors. .root is the top node of every window (the pill and the library),
+   so both windows can use these. */
+.root {
+  /* Oxidized sterling silver with bright highlights and dark crevices. */
+  -fx-silver-highlight: #eef0f2;
+  -fx-silver-mid: #a3a8ae;
+  -fx-silver-shadow: #4a4e54;
+  -fx-silver-oxidized: #1c1e21;
+
+  /* Terminal screen: deep navy glass with pale blue text. */
+  -fx-term-bg: #0b1118;
+  -fx-term-text: #9fd4ff;
+  -fx-term-dim: #4f6f8a;
+}
+
+/* The pill window's top node. */
+.root-pane {
+  -fx-background-color: transparent; /* only the pill should be visible */
+  -fx-padding: 14;                   /* room so the shadow isn't clipped */
+}
+
+/* The pill itself. */
+.body {
+  /* Multi-stop gradient: bright top gleam, mid silver, dark shadow, subtle bottom reflection. */
+  -fx-background-color:
+    linear-gradient(
+      to bottom,
+      -fx-silver-highlight 0%,
+      -fx-silver-mid 38%,
+      -fx-silver-shadow 78%,
+      -fx-silver-mid 100%
+    );
+
+  /* Larger than half the height, so the ends become full semicircles. */
+  -fx-background-radius: 999;
+
+  /* Dark oxidized outer rim plus a crisp silver inner highlight. */
+  -fx-border-color: -fx-silver-oxidized, derive(-fx-silver-highlight, -10%);
+  -fx-border-width: 2, 1;
+  -fx-border-insets: 0, 2;
+  -fx-border-radius: 999, 999;
+
+  -fx-padding: 12 28 12 28;
+
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 12, 0.25, 0, 4);
+
+  -fx-alignment: center-left;
+  -fx-spacing: 14; /* gap between pod, screen, cover and exit */
+}
+
+
+/* Size only. The look comes from .round-btn below. */
+.play-btn{
+  -fx-min-width: 75px;
+  -fx-max-width: 75px;
+  -fx-pref-width: 75px;
+
+  -fx-min-height: 75px;
+  -fx-max-height: 75px;
+  -fx-pref-height: 75px;
+}
+
+/* Shared look for prev, play and next: silver circle with a dark rim. */
+.round-btn{
+  -fx-background-radius: 999;
+  -fx-border-color: -fx-silver-oxidized, derive(-fx-silver-highlight, -10%);
+  -fx-background-color:
+    linear-gradient(
+      to bottom,
+      -fx-silver-highlight 0%,
+      -fx-silver-mid 38%,
+      -fx-silver-shadow 78%,
+      -fx-silver-mid 100%
+    );
+  -fx-background-insets:0;
+  -fx-padding:0;
+
+  -fx-border-width: 2,1;
+  -fx-border-insets: 0,2;
+  -fx-border-radius: 999, 999;
+}
+
+.play-btn .icon{
+  -fx-shape: "M0,0 L10,6 L0,12 Z"; 
+  -fx-background-color: -fx-silver-oxidized;
+  -fx-pref-width:22;
+  -fx-max-width:22;
+  -fx-min-width:22;
+
+  -fx-max-height: 26;
+  -fx-min-height: 26;
+  -fx-pref-height: 26;
+
+  -fx-translate-x: 2;
+}
+
+.play-btn:playing .icon{
+  -fx-shape: "M0,0 H4 V12 H0 Z M7,0 H11 V12 H7 Z"; 
+  -fx-translate-x: 0; 
+}
+
+
+.prev-btn,
+.next-btn {
+  -fx-pref-width: 48px;
+  -fx-max-width: 48px;
+  -fx-min-width: 48px;
+
+  -fx-max-height: 48px;
+  -fx-min-height: 48px;
+  -fx-pref-height: 48px;
+
+  -fx-background-insets:0;
+  -fx-padding:0;
+
+  -fx-border-width: 2,1;
+  -fx-border-insets: 0,2;
+  -fx-border-radius: 999, 999;
+}
+
+.prev-btn .icon,
+.next-btn .icon{
+  -fx-background-color: -fx-silver-oxidized;
+
+  -fx-pref-width: 14px;
+  -fx-max-width: 14px;
+  -fx-min-width: 14px;
+
+  -fx-max-height: 14px;
+  -fx-min-height: 14px;
+  -fx-pref-height: 14px;
+
+  -fx-background-radius: 999;
+}
+
+/* Bar on the left, triangle pointing left. */
+.prev-btn .icon {
+  -fx-shape: "M0,0 H2 V12 H0 Z M10,0 L2,6 L10,12 Z";
+}
+
+/* Triangle pointing right, bar on the right. */
+.next-btn .icon {
+  -fx-shape: "M0,0 L8,6 L0,12 Z M8,0 H10 V12 H8 Z";
+}
+
+.exit-btn{
+  -fx-pref-width: 24px;
+  -fx-max-width: 24px;
+  -fx-min-width: 24px;
+
+  -fx-max-height: 24px;
+  -fx-min-height: 24px;
+  -fx-pref-height: 24px;
+
+  -fx-background-insets:0;
+  -fx-padding:0;
+
+  -fx-border-width: 2,1;
+  -fx-border-insets: 0,2;
+  -fx-border-radius: 999, 999;
+}
+
+.exit-btn .icon{
+  -fx-shape:"M1,0 L5,4 L9,0 L10,1 L6,5 L10,9 L9,10 L5,6 L1,10 L0,9 L4,5 L0,1 Z";
+  -fx-background-color: -fx-silver-oxidized;
+
+  -fx-min-width: 6px;
+  -fx-pref-width: 6px;
+  -fx-max-width: 6px;
+
+  -fx-min-height: 6px;
+  -fx-pref-height: 6px;
+  -fx-max-height: 6px;
+}
+
+.lib-btn{
+  -fx-pref-width: 24px;
+  -fx-max-width: 24px;
+  -fx-min-width: 24px;
+
+  -fx-max-height: 24px;
+  -fx-min-height: 24px;
+  -fx-pref-height: 24px;
+
+  -fx-background-insets:0;
+  -fx-padding:0;
+
+  -fx-border-width: 2,1;
+  -fx-border-insets: 0,2;
+  -fx-border-radius: 999, 999;
+}
+
+.lib-btn .icon{
+  -fx-shape: "M0,0 H3 V9 H8 V12 H0 Z";
+  -fx-background-color: -fx-silver-oxidized;
+
+  -fx-min-width: 5px;
+  -fx-pref-width: 5px;
+  -fx-max-width: 5px;
+
+  -fx-min-height: 7px;
+  -fx-pref-height: 7px;
+  -fx-max-height: 7px;
+}
+
+/* The prev/play/next row. center-left lines the small buttons up with the middle of the big one. */
+.controls{
+  -fx-alignment: center-left;
+  -fx-spacing: 8;
+}
+
+/* Left section: controls row with the Lib button under it on the left. */
+.pod{
+  -fx-alignment: center-left;
+  -fx-spacing: 6;
+}
+
+
+/*Terminal*/
+/* Outer rim. Two layers: a light lip at the bottom edge, then the dark rim
+   on top of it, so the screen looks pressed into the silver. */
+
+.screen{
+  -fx-background-color: derive(-fx-silver-highlight, -5%), -fx-silver-oxidized;
+  -fx-background-insets: 0, 0 0 1 0;
+  -fx-background-radius: 9, 9;
+  -fx-padding: 3; /* rim thickness */
+
+  -fx-min-height: 66;
+  -fx-pref-height: 66;
+  -fx-max-height: 66;
+}
+
+/* The glass itself. Darker at the top, like a shadow from the rim above it. */
+.glass{
+  -fx-background-color:
+    linear-gradient(to bottom, derive(-fx-term-bg, -45%) 1%, -fx-term-bg 35%, -fx-term-bg 100%);
+  -fx-background-radius: 5;
+}
+
+.terminal{
+  -fx-alignment: center-left;
+  -fx-padding: 6 12;
+  -fx-spacing: 2;
+}
+
+/* Shared terminal font. */
+.term-dim,
+.term-text{
+  -fx-font-family: "Monospaced";
+}
+
+/* Prompt line, dim and small. */
+.term-dim{
+  -fx-text-fill: -fx-term-dim;
+  -fx-font-size: 11px;
+}
+
+/* Song line */
+.term-text{
+  -fx-text-fill: -fx-term-text;
+  -fx-font-size: 14px;
+  -fx-font-weight: bold;
+  -fx-effect: dropshadow(gaussian, rgba(159, 212, 255, 0.55), 6, 0.2, 0, 0);
+}
+
+.term-line{
+  -fx-alignment: center-left;
+}
+
+/* Thin dark lines every 3px across the whole glass. */
+/*From dev website, how to make a crt terminal java + css*/
+.scanlines{
+  -fx-background-color:
+    linear-gradient(from 0px 0px to 0px 3px, repeat,
+      rgba(0, 0, 0.05, 0.25) 0%, rgba(0, 0, 0.05, 0.25) 33%,
+      transparent 33%, transparent 100%);
+}
+
+
+/*album cover*/
+/* Same rim as the screen, with the screen color inside for when there is no cover. */
+.art-frame{
+  -fx-background-color: derive(-fx-silver-highlight, -5%), -fx-silver-oxidized, -fx-term-bg;
+  -fx-background-insets: 0, 0 0 1 0, 3;
+  -fx-background-radius: 9, 9, 6;
+  -fx-padding: 3;
+
+  -fx-min-width: 84;
+  -fx-pref-width: 84;
+  -fx-max-width: 84;
+
+  -fx-min-height: 84;
+  -fx-pref-height: 84;
+  -fx-max-height: 84;
+}
+
+/* Note shown when the song has no cover. 
+ * When some somebody doesnt use the picardo image.
+ * */
+.art-placeholder{
+  -fx-text-fill: -fx-term-dim;
+  -fx-font-size: 28px;
+}
+
+
+/* Library window "L"*/
+
+/* Same dark rim and glass as the screen. */
+.library{
+  -fx-background-color: -fx-silver-oxidized, -fx-term-bg;
+  -fx-background-insets: 0, 3;
+  -fx-background-radius: 10, 8;
+  -fx-padding: 10;
+  -fx-spacing: 8;
+}
+
+/* "Open Folder", styled like a terminal command. */
+.library-btn{
+  -fx-background-color: transparent;
+  -fx-border-color: -fx-term-dim;
+  -fx-border-radius: 4;
+  -fx-text-fill: -fx-term-text;
+  -fx-font-family: "Monospaced";
+  -fx-cursor: hand;
+}
+
+.library-btn:hover{
+  -fx-background-color: derive(-fx-term-bg, 20%);
+}
+
+/* The song list: no white box, terminal colors on every row. */
+.song-list{
+  -fx-background-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
+}
+
+.song-list .list-cell{
+  -fx-background-color: -fx-term-bg;
+  -fx-text-fill: -fx-term-text;
+  -fx-font-family: "Monospaced";
+  -fx-font-size: 12px;
+}
+
+.song-list .list-cell:filled:hover{
+  -fx-background-color: derive(-fx-term-bg, 25%);
+}
+
+/* The current song. */
+.song-list .list-cell:filled:selected{
+  -fx-background-color: -fx-term-dim;
+  -fx-text-fill: -fx-term-bg;
+}

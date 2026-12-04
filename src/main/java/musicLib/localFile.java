@@ -2,7 +2,9 @@ package musicLib;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.image.Image;
 import java.io.File;
+import util.AlbumHelper;
 
 /**
  * This file should only handle local files, mp3 files.
@@ -15,8 +17,11 @@ public class localFile extends Track {
   private MediaPlayer musicPlayer;
   private final File file;
 
+  private Image coverImage;
+  private boolean isCover = false;
+
   public localFile(File file) {
-    super(file.getAbsolutePath(), stripExtension(file.getName()), "Unknown Artist");
+    super(file.getAbsolutePath(), stripExtension(file.getName()), AlbumHelper.getArtist(file));
     this.file = file;
   }
   // "Song.MP3" -> "Song", "my.song.mp3" -> "my.song" (only removes the last
@@ -60,4 +65,14 @@ public void play() {
     }
   }
 
+  @Override
+  public Image getCover() {
+    if (!isCover) {
+      coverImage = AlbumHelper.readCover(file);
+      isCover = true;
+    }
+
+    return coverImage;
+
+  }
 }
