@@ -41,14 +41,20 @@ public class localFile extends Track {
     }
   }
 
-  @Override
-  public void play() {
+  
+@Override
+public void play() {
     if (musicPlayer == null) {
-      musicPlayer = new MediaPlayer(new Media(file.toURI().toString()));
+        musicPlayer = new MediaPlayer(new Media(file.toURI().toString()));
+
+        // Automatically trigger the next song when playback ends
+        musicPlayer.setOnEndOfMedia(() -> {
+            onEnd.run();
+        });
     }
     musicPlayer.play();
+}
 
-  }
 
   @Override
   public void stop() {
