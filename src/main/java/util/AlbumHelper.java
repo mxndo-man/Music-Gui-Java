@@ -1,8 +1,8 @@
 package util;
 
-import java.io.File;
 import com.mpatric.mp3agic.Mp3File;
 import java.io.ByteArrayInputStream;
+import java.io.File;
 import javafx.scene.image.Image;
 
 public final class AlbumHelper {
@@ -48,8 +48,7 @@ public final class AlbumHelper {
       }
 
     } catch (Exception e) {
-      System.err.println("Unable to read artist metadata: "
-          + e.getMessage());
+      System.err.println("Unable to read artist metadata: " + e.getMessage());
     }
 
     return "Unknown Artist";

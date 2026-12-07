@@ -9,9 +9,9 @@ import musicPlayer.Player;
 /**
  * Starts the app and builds the window.
  *
- * Main only builds the buttons and passes clicks to @see Player.
- * To see how the display is being shown take a look at @see PlayerWindow.
- * It never plays songs itself, the Player decides what plays.
+ * <p>Main only builds the buttons and passes clicks to @see Player. To see how the display is being
+ * shown take a look at @see PlayerWindow. It never plays songs itself, the Player decides what
+ * plays.
  */
 public class Main extends Application {
   public static void main(String[] args) {

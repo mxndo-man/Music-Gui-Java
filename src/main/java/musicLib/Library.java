@@ -5,9 +5,9 @@ import java.util.List;
 
 /**
  * A class where users can see their library for the music gui.
- * 
- * The library holds every @see MusicSource (local MP3s, Spotify) and
- * combines their tracks into a single list.
+ *
+ * <p>The library holds every @see MusicSource (local MP3s, Spotify) and combines their tracks into
+ * a single list.
  */
 public class Library {
   private final List<MusicSource> sources = new ArrayList<>();
@@ -36,5 +36,4 @@ public class Library {
   public boolean isEmpty() {
     return combineTracks().isEmpty(); // Will be used for the skip feature.
   }
-
 }

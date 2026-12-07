@@ -18,13 +18,11 @@ import musicLib.localSongs;
 import musicPlayer.Player;
 
 /**
- * The library: a small window under the pill with "Open Folder" and the song
- * list.
+ * The library: a small window under the pill with "Open Folder" and the song list.
  *
- * @see PlayerWindow creates it and the "L" button calls @see #toggle().
- *      When the library changes what is playing (new folder, double click on a
- *      song)
- *      it calls onChange so the pill can update its screen, buttons and cover.
+ * @see PlayerWindow creates it and the "L" button calls @see #toggle(). When the library changes
+ *     what is playing (new folder, double click on a song) it calls onChange so the pill can update
+ *     its screen, buttons and cover.
  */
 public class LibraryWindow {
   // Same vars from the regular swing gui. difference is ObservableList<Track>
@@ -37,7 +35,8 @@ public class LibraryWindow {
   private final ListView<Track> songList = new ListView<>(songRows);
   private final Stage stage;
 
-  public LibraryWindow(Player player, localSongs local, Stage owner, String cssUrl, Runnable onChange) {
+  public LibraryWindow(
+      Player player, localSongs local, Stage owner, String cssUrl, Runnable onChange) {
     this.player = player;
     this.local = local;
     this.owner = owner;
@@ -112,8 +111,8 @@ public class LibraryWindow {
 
     int count = local.loadFolder(folder);
     if (count == 0) {
-      Alert alert = new Alert(Alert.AlertType.INFORMATION,
-          "No MP3 files found in " + folder.getName());
+      Alert alert =
+          new Alert(Alert.AlertType.INFORMATION, "No MP3 files found in " + folder.getName());
       alert.initOwner(owner);
       alert.showAndWait();
     }

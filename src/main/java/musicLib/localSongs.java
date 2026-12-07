@@ -49,5 +49,4 @@ public class localSongs implements MusicSource {
   public boolean isEnabled() {
     return this.enable;
   }
-
 }

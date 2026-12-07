@@ -1,0 +1,14 @@
+name: "Set up Java"
+description: "Installs java offical image"
+runs:
+  using: composite
+  steps:
+    - name: Install java
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+
+
+
+

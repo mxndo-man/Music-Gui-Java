@@ -1,18 +1,16 @@
 package musicLib;
 
+import java.io.File;
+import javafx.scene.image.Image;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import javafx.scene.image.Image;
-import java.io.File;
 import util.AlbumHelper;
 
 /**
  * This file should only handle local files, mp3 files.
  *
- * For more ref take a look at @see Track, its abtract class.
- *
+ * <p>For more ref take a look at @see Track, its abtract class.
  */
-
 public class localFile extends Track {
   private MediaPlayer musicPlayer;
   private final File file;
@@ -24,6 +22,7 @@ public class localFile extends Track {
     super(file.getAbsolutePath(), stripExtension(file.getName()), AlbumHelper.getArtist(file));
     this.file = file;
   }
+
   // "Song.MP3" -> "Song", "my.song.mp3" -> "my.song" (only removes the last
   // extension)
 
@@ -45,9 +44,13 @@ public class localFile extends Track {
   public void play() {
     if (musicPlayer == null) {
       musicPlayer = new MediaPlayer(new Media(file.toURI().toString()));
+
+      // Automatically trigger the next song when playback ends
+      musicPlayer.setOnEndOfMedia(() -> {
+        onEnd.run();
+      });
     }
     musicPlayer.play();
-
   }
 
   @Override
@@ -67,6 +70,5 @@ public class localFile extends Track {
     }
 
     return coverImage;
-
   }
 }

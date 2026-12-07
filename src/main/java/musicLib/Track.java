@@ -5,17 +5,12 @@ import javafx.scene.image.Image;
 /**
  * Base class for any playable song in the music library.
  *
- * 
- * A @see Track holds the metadata that every song has, no matter where
- * it comes from: an ID, a song name and an author. Subclasses such as
- * 
- * @see localFile}(local MP3s) and @see spotifyTrack} decide how the song
- *      actually plays by
- *      implementing @see #play(), @see #pause() and @see #stop().
+ * <p>A @see Track holds the metadata that every song has, no matter where it comes from: an ID, a
+ * song name and an author. Subclasses such as
  *
- *      The class also counts how many @see Track, instances have been
- *      created.
- *
+ * @see localFile}(local MP3s) and @see spotifyTrack} decide how the song actually plays by
+ *     implementing @see #play(), @see #pause() and @see #stop().
+ *     <p>The class also counts how many @see Track, instances have been created.
  * @see Library
  */
 public abstract class Track {
@@ -58,5 +53,11 @@ public abstract class Track {
   @Override
   public String toString() {
     return this.songName + " - " + this.author;
+  }
+
+  protected Runnable onEnd = () -> {};
+
+  public void setOnEnd(Runnable onEnd) {
+    this.onEnd = onEnd;
   }
 }
