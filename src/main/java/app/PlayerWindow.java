@@ -1,5 +1,3 @@
-
-
 package app;
 
 import java.util.Optional;
@@ -22,10 +20,7 @@ import musicLib.Track;
 import musicLib.localSongs;
 import musicPlayer.Player;
 
-/**
- * The player window: a pill shaped MP3 player
- * with a terminal style screen.
- */
+/** The player window: a pill shaped MP3 player with a terminal style screen. */
 public class PlayerWindow {
 
   private static final String CSS_URL =
@@ -33,8 +28,7 @@ public class PlayerWindow {
 
   private static final double ART_SIZE = 78;
 
-  private static final PseudoClass PLAYING =
-      PseudoClass.getPseudoClass("playing");
+  private static final PseudoClass PLAYING = PseudoClass.getPseudoClass("playing");
 
   private final Player player;
   private final localSongs local;
@@ -78,8 +72,7 @@ public class PlayerWindow {
     HBox controls = new HBox(prevBtn, playBtn, nextBtn);
     controls.getStyleClass().add("controls");
 
-    library = new LibraryWindow(
-        player, local, stage, CSS_URL, this::refresh);
+    library = new LibraryWindow(player, local, stage, CSS_URL, this::refresh);
 
     Button libBtn = roundButton("lib-btn");
     libBtn.setOnAction(e -> library.toggle());
@@ -113,8 +106,7 @@ public class PlayerWindow {
 
     // Automatically refresh the JavaFX interface
     // when the next song starts.
-    player.setOnChange(() ->
-        Platform.runLater(this::refresh));
+    player.setOnChange(() -> Platform.runLater(this::refresh));
 
     stage.show();
 
@@ -175,9 +167,7 @@ public class PlayerWindow {
     if (current.isEmpty()) {
       prompt.setText("~/ChunkyMP3 $ open a folder with L");
     } else {
-      prompt.setText(player.isPlaying()
-          ? "~/ChunkyMP3 $ play"
-          : "~/ChunkyMP3$ pause");
+      prompt.setText(player.isPlaying() ? "~/ChunkyMP3 $ play" : "~/ChunkyMP3$ pause");
     }
 
     playBtn.pseudoClassStateChanged(PLAYING, player.isPlaying());

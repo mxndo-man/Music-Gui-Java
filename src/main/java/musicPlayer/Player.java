@@ -9,10 +9,9 @@ import musicLib.Track;
 /**
  * Controls what is playing.
  *
- * The player keeps a copy of the library's tracks (the queue) and the
- * position of the song that is playing (index). The current song is always
- * looked up from those two, so they can never disagree (see
- * {@see #current()}).
+ * <p>The player keeps a copy of the library's tracks (the queue) and the position of the song that
+ * is playing (index). The current song is always looked up from those two, so they can never
+ * disagree (see {@see #current()}).
  */
 public class Player {
 
@@ -34,9 +33,9 @@ public class Player {
   }
 
   /**
-   * Call this after the library changes (folder loaded, source turned on/off).
-   * Rebuilds the queue and keeps playing the same song if it's still there.
-   * This would also be used when we are using the Spotify API call.
+   * Call this after the library changes (folder loaded, source turned on/off). Rebuilds the queue
+   * and keeps playing the same song if it's still there. This would also be used when we are using
+   * the Spotify API call.
    */
   public void onSourcesChanged() {
     // We always need a ref to where we are for the MP3 player.
@@ -66,7 +65,7 @@ public class Player {
 
   // Play the song at position i in the queue.
 
-public void playAt(int i) {
+  public void playAt(int i) {
     if (i < 0 || i >= queue.size()) {
       return;
     }
@@ -83,12 +82,11 @@ public void playAt(int i) {
 
     track.play();
     isPlaying = true;
-}
-
+  }
 
   // The play/pause button.
- 
-public void togglePlay() {
+
+  public void togglePlay() {
     Optional<Track> cur = current();
 
     if (cur.isEmpty()) {
@@ -109,7 +107,7 @@ public void togglePlay() {
       t.play();
       isPlaying = true;
     }
-}
+  }
 
   // Next song, wraps from the last song back to the first.
   public void next() {
@@ -133,10 +131,9 @@ public void togglePlay() {
     return isPlaying;
   }
 
-private Runnable onChange = () -> {};
+  private Runnable onChange = () -> {};
 
-public void setOnChange(Runnable onChange) {
+  public void setOnChange(Runnable onChange) {
     this.onChange = onChange;
-}
-
+  }
 }
