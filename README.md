@@ -1,4 +1,4 @@
-# Music Gui Java (iPod Touch thing)
+# Music Gui Java
  
 So basically this is an MP3 player our team made in Java that's supposed to look and feel like the old iPod Touch music app. You point it at a folder of MP3s and it plays them, shows the album art. It's mostly for the nostalgia purposes.
  
