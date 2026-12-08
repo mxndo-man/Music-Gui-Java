@@ -72,6 +72,5 @@ Stop it:
 - **Maven** to build
 - **yt-dlp** + **MusicBrainz Picard** for getting and tagging music
  
-## Notes
-This is just for personal use / learning. Only download stuff you're actually allowed to download.
+
  
