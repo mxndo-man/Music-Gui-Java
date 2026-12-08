@@ -41,7 +41,14 @@ case "$1" in
         echo "Starting up Music Gui Java"
         mvn --version 
         java --version
-        mvn javafx:run
+        nohup mvn javafx:run &>/dev/null &
+        echo "App Started, '$0 down' to stop it"
+        # mvn javafx:run
+        ;;
+    down)
+        echo "Stopping the app"
+          pkill -f "javafx:run" || true
+          pkill -f "$PWD/target" || true 
         ;;
     *)
         usage
