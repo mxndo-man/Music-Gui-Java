@@ -28,7 +28,7 @@ if ! command -v java &> /dev/null; then
 fi
 
 usage() {
-    echo "Usage: $0 up"
+    echo "Usage: $0 up|down"
     exit 1
 }
 
